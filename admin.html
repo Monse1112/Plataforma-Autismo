@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-container">
+    <h1>Panel de Administración</h1>
+    <label for="seccion">Selecciona en qué apartado publicar:</label>
+    <select id="seccion">
+      <option value="">-- Selecciona --</option>
+      <option value="banners">Banners</option>
+      <option value="noticias">Noticias</option>
+      <option value="eventos">Eventos</option>
+      <option value="directorio">Directorio</option>
+    </select>
+
+    <!-- Contenedores dinámicos -->
+    <div id="formulario"></div>
+
+    <!-- Donde se mostrarán los elementos publicados -->
+    <h2>Publicaciones</h2>
+    <div id="listaPublicaciones"></div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

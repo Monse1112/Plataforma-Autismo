@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Directorio Digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="logo.png" alt="Logo Autismo">
+      <h1>AUTISMO</h1>
+    </div>
+
+    <!-- Menú con submenús -->
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a>
+          <ul>
+            <li><a href="#noticias">Noticias</a></li>
+            <li><a href="#eventos">Eventos</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+          </ul>
+        </li>
+        <li><a href="#sobre">Solo personal</a>
+          <ul>
+            <li><a href="#reportes">Reportes</a></li>
+            <li><a href="#privado">Zona privada</a></li>
+          </ul>
+        </li>
+        <li
+        ><a href="#directorio">Directorio Digital</a></li>
+        <li><a href="#cursos">Cursos y talleres</a>
+          <ul>
+            <li><a href="#curso1">Curso 1</a></li>
+            <li><a href="#curso2">Curso 2</a></li>
+            <li><a href="#talleres">Talleres</a></li>
+          </ul>
+        </li>
+        <li><a href="#mas">Más</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+     <!-- 🔹 Sección Directorio (oculto al inicio) -->
+    <section id="directorio" style="display:none;">
+      <h2>Directorio Digital</h2>
+      <div class="buscador">
+        <input type="text" id="buscar-centro" placeholder="Buscar centro, ciudad o contacto...">
+      </div>
+      <div class="directorio" id="lista-centros">
+        <div class="centro">
+          <h3>Centro Luz</h3>
+          <p>Ubicación: CDMX</p>
+          <p>Contacto: 555-123-456</p>
+          <a href="https://maps.google.com">Ver en Google Maps</a>
+        </div>
+        <div class="centro">
+          <h3>Instituto Esperanza</h3>
+          <p>Ubicación: Toluca</p>
+          <p>Contacto: 722-987-654</p>
+          <a href="https://maps.google.com">Ver en Google Maps</a>
+        </div>
+        <div class="centro">
+          <h3>Fundación Azul</h3>
+          <p>Ubicación: Guadalajara</p>
+          <p>Contacto: 33-222-444</p>
+          <a href="https://maps.google.com">Ver en Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Página web - Todos los derechos reservados</p>
+  </footer>
+
+ <script>
+    // 🔹 Función para mostrar solo una sección
+    function mostrarSeccion(id) {
+      document.querySelectorAll("main section").forEach(sec => {
+        sec.style.display = "none";
+      });
+      document.getElementById(id).style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" }); // sube la página arriba
+    }
+
+  
+
+    document.getElementById("menu-inicio").addEventListener("click", function(e) {
+      e.preventDefault();
+      mostrarSeccion("inicio");
+    });
+
+    // 🔍 Buscador dentro del directorio
+    document.getElementById("buscar-centro").addEventListener("keyup", function() {
+      let filtro = this.value.toLowerCase();
+      let centros = document.querySelectorAll(".centro");
+
+      centros.forEach(function(centro) {
+        let texto = centro.innerText.toLowerCase();
+        centro.style.display = texto.includes(filtro) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
